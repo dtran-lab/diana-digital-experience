@@ -1,0 +1,2727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Freedom Mobile — Digital Intern Onboarding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.395.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Ambra Sans — drop the font files into ./Font/ with these exact names */
+    @font-face {
+      font-family: 'Ambra Sans';
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: url('./Font/AmbraSans-Regular.woff2') format('woff2'),
+           url('./Font/AmbraSans-Regular.woff') format('woff'),
+           url('./Font/AmbraSans-Regular.otf') format('opentype'),
+           url('./Font/AmbraSans-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Ambra Sans';
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+      src: url('./Font/AmbraSans-Medium.woff2') format('woff2'),
+           url('./Font/AmbraSans-Medium.woff') format('woff'),
+           url('./Font/AmbraSans-Medium.otf') format('opentype'),
+           url('./Font/AmbraSans-Medium.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Ambra Sans';
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+      src: url('./Font/AmbraSans-SemiBold.woff2') format('woff2'),
+           url('./Font/AmbraSans-SemiBold.woff') format('woff'),
+           url('./Font/AmbraSans-SemiBold.otf') format('opentype'),
+           url('./Font/AmbraSans-SemiBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Ambra Sans';
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+      src: url('./Font/AmbraSans-Bold.woff2') format('woff2'),
+           url('./Font/AmbraSans-Bold.woff') format('woff'),
+           url('./Font/AmbraSans-Bold.otf') format('opentype'),
+           url('./Font/AmbraSans-Bold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Ambra Sans';
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+      src: url('./Font/AmbraSans-ExtraBold.woff2') format('woff2'),
+           url('./Font/AmbraSans-ExtraBold.woff') format('woff'),
+           url('./Font/AmbraSans-ExtraBold.otf') format('opentype'),
+           url('./Font/AmbraSans-ExtraBold.ttf') format('truetype');
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            freedom: {
+              /* Legacy token names kept so existing classes continue to work,
+                 now mapped to the official Freedom brand palette. */
+              red: '#DB5C05',      /* primary orange */
+              deep: '#ED6B1F',     /* hover / bright orange */
+              ink: '#021528',      /* deepest blue base */
+              slate: '#0A3B63',    /* panel blue */
+              mist: '#FFFFFF',
+              gold: '#21ABD9',     /* cyan accent (replaces gold) */
+              /* Explicit brand tokens */
+              orange: '#DB5C05',
+              orangeBright: '#ED6B1F',
+              blue: '#2F7DC1',
+              blueAlt: '#2F7DC0',
+              blueDeep: '#00558C',
+              cyan: '#21ABD9',
+              white: '#FFFFFF'
+            }
+          },
+          fontFamily: { sans: ['Ambra Sans', 'Inter', 'ui-sans-serif', 'system-ui'] },
+          boxShadow: { glow: '0 10px 40px -10px rgba(219,92,5,0.55)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Ambra Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: #F5F7FA;
+      min-height: 100vh;
+      color: #021528;
+    }
+    .hero-gradient {
+      background: linear-gradient(45deg, #012F4C, #000000);
+      color: #fff;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .chip {
+      background: rgba(219,92,5,0.08);
+      border: 1px solid rgba(219,92,5,0.25);
+      color: #DB5C05;
+    }
+    .tick:checked + .box { background: #DB5C05; border-color: #DB5C05; }
+    .tick:checked + .box svg { opacity: 1; color: #fff; }
+    .tick:checked ~ .label { color: #9CA3AF; text-decoration: line-through; }
+    .ring-glow { box-shadow: 0 0 0 4px rgba(219,92,5,0.20); }
+    .fade-in { animation: fade 600ms ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
+    .scroll-snap { scroll-snap-type: x mandatory; }
+    .scroll-snap > * { scroll-snap-align: start; }
+    details[open] summary .chev { transform: rotate(90deg); }
+    .progress-bar { transition: width 500ms cubic-bezier(.2,.8,.2,1); }
+
+    /* Org chart */
+    /* Note: overflow-x:auto forces overflow-y to auto per spec, which would clip
+       the ring/glow on the top card. Use padding to reserve space for it. */
+    .org-scroll { overflow-x: auto; padding: 0.75rem 0.5rem 0.75rem; }
+    .org-chart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: max-content;
+      --org-line: rgba(47,125,193,0.75);
+      --org-gap: 1.25rem;
+      --org-stem: 28px;
+      --org-card-w: 220px;
+    }
+    .org-trunk {
+      width: 2px;
+      height: var(--org-stem);
+      background: var(--org-line);
+    }
+    .org-branches {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 5), var(--org-card-w));
+      column-gap: var(--org-gap);
+      align-items: start;
+      position: relative;
+      padding-top: var(--org-stem);
+    }
+    /* Horizontal connector spans center-of-first-card to center-of-last-card */
+    .org-branches::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc(var(--org-card-w) / 2);
+      right: calc(var(--org-card-w) / 2);
+      height: 2px;
+      background: var(--org-line);
+    }
+    /* Single branch: no horizontal needed */
+    .org-branches[style*="--cols:1"]::before { display: none; }
+    .org-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    /* Vertical stem from horizontal line down to each card */
+    .org-branch::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--org-stem) * -1);
+      left: 50%;
+      width: 2px;
+      height: var(--org-stem);
+      background: var(--org-line);
+      transform: translateX(-50%);
+    }
+    .org-substem {
+      width: 2px;
+      height: var(--org-stem);
+      background: var(--org-line);
+    }
+    .org-card { width: var(--org-card-w); }
+
+    /* Sub-navigation pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(140%) blur(14px);
+      -webkit-backdrop-filter: saturate(140%) blur(14px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      transition: background 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+    }
+    .subnav.is-stuck {
+      background: rgba(2,21,40,0.95);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom-color: rgba(255,255,255,0.08);
+      box-shadow: 0 4px 20px -4px rgba(0,0,0,0.25);
+    }
+    .subnav.is-stuck .subnav-label {
+      color: rgba(255,255,255,0.5);
+    }
+    .subnav.is-stuck .subnav-pill {
+      color: rgba(255,255,255,0.6);
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+    }
+    .subnav.is-stuck .subnav-pill:hover {
+      color: #ED6B1F;
+      background: rgba(237,107,31,0.12);
+      border-color: rgba(237,107,31,0.4);
+    }
+    .subnav.is-stuck .subnav-pill.is-active {
+      color: #ffffff;
+      background: rgba(237,107,31,0.2);
+      border-color: #ED6B1F;
+    }
+    /* Soft fade below the bar so it dissolves into the page */
+    .subnav::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -16px;
+      height: 16px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(245,247,250,0.55), rgba(245,247,250,0));
+    }
+    .subnav-label {
+      color: rgba(2,21,40,0.5);
+    }
+    .subnav-pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(2,21,40,0.65);
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+      flex-shrink: 0;
+    }
+    .subnav-pill:hover {
+      color: #DB5C05;
+      background: rgba(219,92,5,0.06);
+      border-color: rgba(219,92,5,0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -6px rgba(219,92,5,0.25);
+    }
+    .subnav-pill.is-active {
+      color: #DB5C05;
+      background: rgba(219,92,5,0.08);
+      border-color: #DB5C05;
+      box-shadow: 0 0 0 1px rgba(219,92,5,0.2) inset;
+    }
+    .subnav-pill svg { flex-shrink: 0; }
+
+    /* ============================================================
+       CINEMATIC LAYER (mockup) — toggle by removing this block.
+       1. Animated gradient mesh in hero
+       2. Signal pulse field (network ripples)
+       3. Scroll-driven fade-up reveals
+       4. Count-up numbers (handled in JS)
+       5. Magnetic CTA hover (handled in JS)
+       ============================================================ */
+
+    /* 1. Signal pulse field — brand-themed ambient ripples */
+    .signal-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .signal-pulse {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ED6B1F;
+      box-shadow: 0 0 10px rgba(237,107,31,0.7);
+    }
+    .signal-pulse::before,
+    .signal-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid rgba(237,107,31,0.55);
+      animation: signalRipple 4.5s ease-out infinite;
+    }
+    .signal-pulse::after { animation-delay: 2.25s; }
+    @keyframes signalRipple {
+      0%   { transform: scale(1);  opacity: 0.7; }
+      80%  { opacity: 0.05; }
+      100% { transform: scale(10); opacity: 0; }
+    }
+    .signal-pulse--1 { top: 20%; left: 8%; }
+    .signal-pulse--2 { top: 68%; left: 24%; }
+    .signal-pulse--2::before { animation-delay: 1.2s; }
+    .signal-pulse--2::after  { animation-delay: 3.5s; }
+    .signal-pulse--3 { top: 30%; left: 52%; }
+    .signal-pulse--3::before { animation-delay: 2.4s; }
+    .signal-pulse--3::after  { animation-delay: 4.7s; }
+    .signal-pulse--4 { bottom: 22%; left: 70%; }
+    .signal-pulse--4::before { animation-delay: 0.6s; }
+    .signal-pulse--4::after  { animation-delay: 2.9s; }
+
+    /* 3. Scroll-driven reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms cubic-bezier(.16,.84,.32,1),
+                  transform 700ms cubic-bezier(.16,.84,.32,1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced motion: disable cinematic effects */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .signal-pulse::before,
+      .signal-pulse::after { animation: none; }
+    }
+
+    /* ----- Product lineup cards (image-led) ----- */
+    /* No card-level hover — the CTA pills below are the affordance. */
+    .product-card__media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e8e8e8;
+    }
+    .product-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .product-card__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.25) 100%);
+      pointer-events: none;
+    }
+    /* Product card buttons — solid orange (default) → ghost transparent (hover) */
+    .product-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.7rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #ED6B1F;
+      border: 1.5px solid #ED6B1F;
+      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      white-space: nowrap;
+    }
+    .product-link:hover {
+      background: transparent;
+      color: #ED6B1F;
+      box-shadow: none;
+    }
+    .product-link__arrow {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: currentColor;
+      transform: translateX(0);
+      transition: transform 220ms cubic-bezier(.4,.6,.2,1);
+    }
+    .product-link:hover .product-link__arrow {
+      transform: translateX(3px);
+    }
+    .product-card__chip {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(220,22,27,0.92), rgba(237,107,31,0.92));
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px -8px rgba(220,22,27,0.6);
+    }
+
+    /* ----- "Your role" — visionary layout ----- */
+    .role-northstar {
+      position: relative;
+      border-radius: 24px;
+      padding: 1.75rem 1.75rem 1.75rem 2rem;
+      background:
+        radial-gradient(420px 180px at 0% 0%, rgba(33,171,217,0.08), transparent 70%),
+        radial-gradient(420px 180px at 100% 100%, rgba(237,107,31,0.06), transparent 70%),
+        #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .role-northstar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(2px 2px at 12% 22%, rgba(33,171,217,0.55), transparent 60%),
+        radial-gradient(2px 2px at 78% 18%, rgba(237,107,31,0.55), transparent 60%),
+        radial-gradient(1.5px 1.5px at 30% 78%, rgba(255,255,255,0.5), transparent 60%),
+        radial-gradient(2px 2px at 88% 70%, rgba(33,171,217,0.4), transparent 60%);
+      animation: roleTwinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes roleTwinkle {
+      from { opacity: 0.55; }
+      to   { opacity: 1; }
+    }
+    .role-northstar__quote {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: rgba(2,21,40,0.85);
+      max-width: 64ch;
+      font-weight: 500;
+    }
+    .role-northstar__quote .accent {
+      background: linear-gradient(90deg, #21ABD9 0%, #ED6B1F 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    /* Track labels */
+    .role-track-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+    }
+    .role-track-label--cyan {
+      color: #21ABD9;
+      background: rgba(33,171,217,0.12);
+      border: 1px solid rgba(33,171,217,0.4);
+    }
+    .role-track-label--orange {
+      color: #ED6B1F;
+      background: rgba(237,107,31,0.12);
+      border: 1px solid rgba(237,107,31,0.4);
+    }
+    .role-track-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, currentColor, transparent);
+      opacity: 0.35;
+    }
+
+    /* Contact filter pills — styled like product-link CTAs */
+    .contact-filter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ED6B1F;
+      background: transparent;
+      border: 1.5px solid #ED6B1F;
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      white-space: nowrap;
+    }
+    .contact-filter:hover {
+      background: #ffffff;
+      color: #ED6B1F;
+      border-color: #ED6B1F;
+    }
+    .contact-filter.active {
+      color: #ffffff;
+      background: #ED6B1F;
+      border-color: #ED6B1F;
+      box-shadow: 0 2px 8px -2px rgba(237,107,31,0.45);
+    }
+    .contact-filter.active:hover {
+      background: #ffffff;
+      color: #ED6B1F;
+      border-color: #ED6B1F;
+      box-shadow: none;
+    }
+
+    .gradient-avatar {
+      background: linear-gradient(45deg, #012F4C, #000000);
+    }
+
+    /* Flip cards */
+    .flip-card {
+      perspective: 800px;
+      height: 120px;
+    }
+    .flip-card__inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card__inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card__front,
+    .flip-card__back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .flip-card__back {
+      transform: rotateY(180deg);
+      background: linear-gradient(45deg, #012F4C, #000000);
+      color: #ffffff;
+      border-color: #012F4C;
+    }
+
+    /* Vision card grid */
+    .role-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 1.25rem;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .role-card__head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    .role-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(33,171,217,0.12);
+      border: 1px solid rgba(33,171,217,0.4);
+      color: #21ABD9;
+    }
+    .role-card--accent .role-card__icon {
+      background: rgba(237,107,31,0.12);
+      border-color: rgba(237,107,31,0.45);
+      color: #ED6B1F;
+    }
+    .role-card__icon svg { width: 22px; height: 22px; }
+    .role-card__title {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #021528;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+    .role-card__chip {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(2,21,40,0.45);
+    }
+    .role-card__body {
+      color: rgba(2,21,40,0.6);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Vision closing card */
+    .role-vision {
+      position: relative;
+      border-radius: 24px;
+      padding: 2rem;
+      overflow: hidden;
+      background:
+        radial-gradient(700px 240px at 90% 0%, rgba(237,107,31,0.08), transparent 70%),
+        radial-gradient(700px 240px at 10% 100%, rgba(33,171,217,0.08), transparent 70%),
+        #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .role-vision__sparkle {
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(237,107,31,0.35), transparent 65%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    /* Legacy role-journey kept for back-compat (unused) */
+    .role-journey { list-style: none; margin: 0; padding: 0; }
+    .role-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 1.75rem 0;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      transition: background 200ms ease;
+    }
+    .role-item:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .role-item:hover { background: linear-gradient(90deg, rgba(33,171,217,0.06), transparent 60%); }
+    .role-item--accent:hover { background: linear-gradient(90deg, rgba(237,107,31,0.08), transparent 60%); }
+    .role-item--final { background: linear-gradient(90deg, rgba(33,171,217,0.05), rgba(237,107,31,0.05)); }
+
+    .role-tile {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .role-tile svg { width: 24px; height: 24px; }
+    .role-tile--cyan {
+      background: rgba(33,171,217,0.12);
+      border: 1px solid rgba(33,171,217,0.4);
+      color: #21ABD9;
+    }
+    .role-tile--orange {
+      background: rgba(237,107,31,0.12);
+      border: 1px solid rgba(237,107,31,0.45);
+      color: #ED6B1F;
+    }
+    .role-tile--gradient {
+      background: linear-gradient(135deg, rgba(33,171,217,0.18), rgba(237,107,31,0.18));
+      border: 1px solid rgba(0,0,0,0.08);
+      color: #021528;
+    }
+    .role-item:hover .role-tile { transform: scale(1.08); }
+    .role-item:hover .role-tile--cyan { box-shadow: 0 0 0 4px rgba(33,171,217,0.1); }
+    .role-item--accent:hover .role-tile--orange { box-shadow: 0 0 0 4px rgba(237,107,31,0.12); }
+
+    .role-body { padding-top: 0.5rem; }
+    .role-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #021528;
+      margin-bottom: 0.5rem;
+    }
+    .role-body p {
+      color: rgba(2,21,40,0.6);
+      max-width: 70ch;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      .role-item { grid-template-columns: 56px 1fr; gap: 1rem; padding: 1.25rem 0; }
+      .role-tile { width: 48px; height: 48px; border-radius: 14px; }
+      .role-tile svg { width: 20px; height: 20px; }
+      .role-body h3 { font-size: 1.05rem; }
+    }
+
+    /* Welcome banner phone animation */
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-14px) rotate(-3deg); }
+    }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,22,27,0.55), 0 10px 30px rgba(220,22,27,0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(220,22,27,0), 0 14px 40px rgba(220,22,27,0.55); }
+    }
+    @keyframes ripple {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.6; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+    @keyframes orbit1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-10px, -14px) rotate(-8deg); }
+    }
+    @keyframes orbit2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(12px, -10px) rotate(10deg); }
+    }
+    @keyframes orbit3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-8px, 16px); }
+    }
+
+    .welcome-phone {
+      position: relative;
+      width: 220px;
+      height: 440px;
+      animation: phoneFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 30px 50px rgba(0,0,0,0.45));
+      perspective: 1000px;
+    }
+    /* Parallax + mouse-tilt scaffolding */
+    .hero-parallax-phone { will-change: transform; }
+    .signal-field { will-change: transform; }
+    .phone-frame {
+      transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: absolute;
+      inset: 0;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+      border: 2px solid rgba(255,255,255,0.12);
+      padding: 10px;
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.04),
+        inset 0 0 20px rgba(0,0,0,0.6);
+    }
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 18px;
+      background: #000;
+      border-radius: 12px;
+      z-index: 2;
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #022A43 0%, #000711 55%, #1a0208 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-statusbar {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      right: 0;
+      padding: 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+      z-index: 3;
+    }
+    .phone-logo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .phone-logo-mark {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #DC161B 0%, #ED6B1F 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoPulse 2.4s ease-in-out infinite;
+    }
+    .phone-logo-wordmark {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-top: 0.5rem;
+    }
+    .phone-logo-tag {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #ED6B1F;
+      font-weight: 700;
+    }
+    /* Time-aware greeting eyebrow above the hero H1 */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 1rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-eyebrow__emoji { font-size: 1rem; line-height: 1; }
+
+    /* Phone-frame mirror — live mini-onboarding card inside the phone */
+    .phone-mirror {
+      position: absolute;
+      inset: 2.6rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      z-index: 2;
+      color: #fff;
+    }
+    .phone-mirror__eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .phone-mirror__avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ED6B1F, #DC161B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: white;
+      box-shadow: 0 0 0 4px rgba(237,107,31,0.18), 0 8px 22px -10px rgba(237,107,31,0.7);
+    }
+    .phone-mirror__greeting {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: -0.15rem;
+    }
+    .phone-mirror__name {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: -0.45rem;
+    }
+    .phone-mirror__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(33,171,217,0.14);
+      border: 1px solid rgba(33,171,217,0.4);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #21ABD9;
+    }
+    .phone-mirror__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #21ABD9;
+      box-shadow: 0 0 8px rgba(33,171,217,0.7);
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1);   opacity: 1; }
+      50%      { transform: scale(1.5); opacity: 0.55; }
+    }
+    .phone-mirror__time {
+      margin-top: auto;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .phone-ripple {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 120px;
+      height: 120px;
+      border: 2px solid rgba(237,107,31,0.5);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      animation: ripple 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+    .phone-ripple--2 { animation-delay: 1.2s; border-color: rgba(220,22,27,0.5); }
+
+    .phone-particle {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(6px);
+      z-index: 3;
+    }
+    .phone-particle--1 { top: 40px;  left: -28px; animation: orbit1 4s ease-in-out infinite; }
+    .phone-particle--2 { top: 160px; right: -30px; animation: orbit2 4.8s ease-in-out infinite; }
+    .phone-particle--3 { bottom: 70px; left: -22px; animation: orbit3 5.2s ease-in-out infinite; }
+
+    @media (max-width: 768px) {
+      .welcome-phone { width: 180px; height: 360px; }
+      .phone-logo-mark { width: 64px; height: 64px; }
+      .phone-logo-wordmark { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-phone, .phone-logo-mark, .phone-ripple, .phone-particle { animation: none !important; }
+    }
+    .confetti {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60;
+    }
+    .confetti span {
+      position: absolute; top: -10px; width: 8px; height: 14px; opacity: .9;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body class="text-freedom-ink antialiased">
+
+<!-- HERO -->
+<section id="top" class="hero-gradient relative overflow-hidden">
+  <!-- Cinematic layer: signal pulse field -->
+  <div class="signal-field" aria-hidden="true">
+    <span class="signal-pulse signal-pulse--1"></span>
+    <span class="signal-pulse signal-pulse--2"></span>
+    <span class="signal-pulse signal-pulse--3"></span>
+    <span class="signal-pulse signal-pulse--4"></span>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 pt-12 pb-10 md:pt-16 md:pb-14 relative grid md:grid-cols-[1.4fr_1fr] gap-10 items-center">
+    <!-- Copy + stats -->
+    <div>
+      <div id="hero-eyebrow" class="hero-eyebrow" aria-live="polite">
+        <span class="hero-eyebrow__emoji">✨</span>
+        <span id="hero-eyebrow-text">Hello</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05]">
+        Welcome to <span class="text-freedom-red">Freedom</span>,
+        <span id="hero-name" class="text-freedom-gold">Sunny</span>.
+      </h1>
+      <p class="mt-6 max-w-4xl text-white/80 text-lg md:text-xl leading-relaxed">
+        We're so excited for you to join our team. Below you'll find a little about Freedom,
+        the team you'll be working with, your key stakeholders, and some of the projects coming up.
+        Take your time — this is all yours to explore.
+      </p>
+
+    </div>
+
+    <!-- Phone + Freedom logo animation -->
+    <div class="flex justify-center md:justify-end">
+      <div class="hero-parallax-phone">
+      <div class="welcome-phone" aria-hidden="true">
+        <!-- Floating particles -->
+        <span class="phone-particle phone-particle--1"><i data-lucide="wifi" class="w-4 h-4 text-freedom-cyan"></i></span>
+        <span class="phone-particle phone-particle--2"><i data-lucide="heart" class="w-4 h-4 text-freedom-red"></i></span>
+        <span class="phone-particle phone-particle--3"><i data-lucide="sparkles" class="w-4 h-4 text-freedom-orangeBright"></i></span>
+
+        <!-- Phone body -->
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-statusbar">
+              <span>9:41</span>
+              <span class="flex items-center gap-1">
+                <i data-lucide="signal" class="w-3 h-3"></i>
+                <i data-lucide="battery-full" class="w-3 h-3"></i>
+              </span>
+            </div>
+
+            <!-- Live mirror: phone reflects the user's current state -->
+            <div class="phone-mirror">
+              <div class="phone-mirror__eyebrow">
+                <i data-lucide="infinity" class="w-3 h-3 text-freedom-orangeBright"></i>
+                <span>Freedom · Live</span>
+              </div>
+              <div class="phone-mirror__avatar" id="phone-mirror-avatar">SY</div>
+              <div class="phone-mirror__greeting" id="phone-mirror-greeting">Good morning</div>
+              <div class="phone-mirror__name" id="phone-mirror-name">Sunny</div>
+              <div class="phone-mirror__status">
+                <span class="phone-mirror__dot"></span>
+                <span>Welcome to Freedom</span>
+              </div>
+              <div class="flex gap-1.5 mt-1">
+                <span class="w-2 h-2 rounded-full bg-freedom-cyan animate-pulse" style="animation-delay:0s"></span>
+                <span class="w-2 h-2 rounded-full bg-freedom-orangeBright animate-pulse" style="animation-delay:0.3s"></span>
+                <span class="w-2 h-2 rounded-full bg-freedom-red animate-pulse" style="animation-delay:0.6s"></span>
+              </div>
+              <div class="phone-mirror__time" id="phone-mirror-time">9:41</div>
+            </div>
+
+            <span class="phone-ripple"></span>
+            <span class="phone-ripple phone-ripple--2"></span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUB-NAV -->
+<nav id="subnav" class="subnav">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar">
+      <span class="subnav-label hidden md:inline-flex items-center gap-2 text-[11px] uppercase tracking-widest font-semibold mr-2 pl-2">
+        <i data-lucide="compass" class="w-3.5 h-3.5"></i> Jump to
+      </span>
+      <a href="#quebecor" class="subnav-pill">Quebecor</a>
+      <a href="#products" class="subnav-pill">Products</a>
+      <a href="#telecom-101" class="subnav-pill">Telecom 101</a>
+      <a href="#tools" class="subnav-pill">Tools</a>
+      <a href="#team" class="subnav-pill">Team</a>
+      <a href="#org" class="subnav-pill">Who we work with</a>
+      <a href="#contacts" class="subnav-pill">Key contacts</a>
+      <a href="#role" class="subnav-pill">What's ahead</a>
+      <a href="#roadmap" class="subnav-pill">First week</a>
+    </div>
+  </div>
+</nav>
+
+<!-- QUEBECOR -->
+<section id="quebecor" class="max-w-7xl mx-auto px-6 pt-20 pb-8">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+    <div>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Our parent company</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Quebecor</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">
+        Freedom Mobile is part of <span class="text-freedom-ink font-semibold">Quebecor</span>,
+        one of Canada's most influential media, telecom and entertainment groups —
+        headquartered in Montréal and family-led since 1950.
+      </p>
+    </div>
+    <div class="chip rounded-full px-3 py-1 text-xs flex items-center gap-2">
+      <i data-lucide="building-2" class="w-3.5 h-3.5"></i> Montréal, QC · Founded 1950
+    </div>
+  </div>
+
+  <!-- Company highlight stats -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+    <div class="card rounded-2xl p-5">
+      <div class="text-3xl font-extrabold text-freedom-red" data-countup="75+">75+</div>
+      <div class="text-sm text-freedom-ink/50 mt-1">Years in business</div>
+    </div>
+    <div class="card rounded-2xl p-5">
+      <div class="text-3xl font-extrabold text-freedom-red" data-countup="~10,000">~10,000</div>
+      <div class="text-sm text-freedom-ink/50 mt-1">Employees across Canada</div>
+    </div>
+    <div class="card rounded-2xl p-5">
+      <div class="text-3xl font-extrabold text-freedom-red">#1</div>
+      <div class="text-sm text-freedom-ink/50 mt-1">Private-sector employer in Québec media &amp; telecom</div>
+    </div>
+    <div class="card rounded-2xl p-5">
+      <div class="text-3xl font-extrabold text-freedom-red">TSX: QBR</div>
+      <div class="text-sm text-freedom-ink/50 mt-1">Publicly traded (Class A &amp; B)</div>
+    </div>
+  </div>
+
+  <!-- Key telco brands -->
+  <div class="card rounded-2xl p-6 md:p-8 mb-10">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl bg-freedom-cyan/15 border border-freedom-cyan/40 flex items-center justify-center">
+        <i data-lucide="signal" class="w-5 h-5 text-freedom-cyan"></i>
+      </div>
+      <h3 class="font-bold text-lg">Key telco brands under Quebecor</h3>
+    </div>
+    <p class="text-[15px] leading-relaxed text-freedom-ink/60 mb-5">Quebecor operates three complementary wireless &amp; connectivity brands — together forming Canada's strongest challenger to the Big Three.</p>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 flex flex-col">
+        <div class="h-14 bg-white rounded-lg flex items-center justify-center px-4 mb-4 border border-gray-100">
+          <img
+            src="Logos/videotronlogo.png"
+            alt="Videotron logo"
+            class="max-h-8 w-auto object-contain"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <span class="hidden font-bold text-gray-900 text-lg tracking-tight">Videotron</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="font-bold text-base">Videotron</div>
+          <span class="text-[10px] uppercase tracking-wider text-freedom-cyan whitespace-nowrap">Québec flagship</span>
+        </div>
+        <p class="text-sm text-freedom-ink/60 leading-relaxed">
+          Québec's leading cable, internet, mobile and IPTV provider — the backbone of Quebecor's telecom business.
+        </p>
+      </div>
+      <div class="bg-orange-50 border border-freedom-red/30 rounded-xl p-5 ring-1 ring-freedom-red/15 flex flex-col">
+        <div class="h-14 bg-white rounded-lg flex items-center justify-center px-4 mb-4">
+          <img
+            src="Logos/freedomlogo.svg"
+            alt="Freedom Mobile logo"
+            class="max-h-8 w-auto object-contain"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <span class="hidden font-bold text-freedom-red text-lg tracking-tight">Freedom Mobile</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="font-bold text-base text-freedom-red">Freedom Mobile</div>
+          <span class="text-[10px] uppercase tracking-wider text-freedom-red whitespace-nowrap">That's us</span>
+        </div>
+        <p class="text-sm text-freedom-ink/65 leading-relaxed">
+          The challenger brand serving Ontario, BC, Alberta, and Manitoba — bringing more wireless competition to Canadians outside Québec.
+        </p>
+      </div>
+      <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 flex flex-col">
+        <div class="h-14 bg-white rounded-lg flex items-center justify-center px-4 mb-4 border border-gray-100">
+          <img
+            src="Logos/fizzlogo.webp"
+            alt="Fizz logo"
+            class="max-h-8 w-auto object-contain"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <span class="hidden font-bold text-gray-900 text-lg tracking-tight">Fizz</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="font-bold text-base">Fizz</div>
+          <span class="text-[10px] uppercase tracking-wider text-freedom-cyan whitespace-nowrap">Digital-first</span>
+        </div>
+        <p class="text-sm text-freedom-ink/60 leading-relaxed">
+          A fully digital, self-serve mobile brand aimed at customers who want to manage everything online.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+    <div>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">What we offer</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Freedom's product lineup</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">
+        Here's a quick look at what Freedom sells today — the products your work on the digital team will directly support and shape.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-5">
+    <!-- Mobile -->
+    <div class="product-card card rounded-2xl overflow-hidden flex flex-col group">
+      <div class="product-card__media">
+        <img src="Product images/Mobile.png" alt="Freedom Mobile" loading="lazy" />
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="text-xl font-semibold mb-2">Mobile</h3>
+        <p class="text-[15px] leading-relaxed text-freedom-ink/60 mb-4">
+          Wireless service across Ontario, BC, Alberta, and Manitoba.
+        </p>
+        <ul class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+          <li><a href="https://shop.freedommobile.ca/en-CA/devices" target="_blank" rel="noopener noreferrer" class="product-link"><span>Phones</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+          <li><a href="https://shop.freedommobile.ca/en-CA/plans?isByopPlanFirstFlow=true&planType=5G+Plans+List" target="_blank" rel="noopener noreferrer" class="product-link"><span>Plans</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+          <li><a href="https://www.freedommobile.ca/en-CA/network-coverage/international-roaming" target="_blank" rel="noopener noreferrer" class="product-link"><span>Roaming</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+          <li><a href="https://www.freedommobile.ca/en-CA/travel/travel-esim" target="_blank" rel="noopener noreferrer" class="product-link"><span>Travel eSIM</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+          <li class="col-span-2"><a href="https://www.freedommobile.ca/en-CA/business" target="_blank" rel="noopener noreferrer" class="product-link"><span>Business</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Internet -->
+    <div class="product-card card rounded-2xl overflow-hidden flex flex-col group">
+      <div class="product-card__media">
+        <img src="Product images/Internet.jpg" alt="Freedom Internet" loading="lazy" />
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="text-xl font-semibold mb-2">Internet</h3>
+        <p class="text-[15px] leading-relaxed text-freedom-ink/60 mb-4">
+          Fast, reliable home connectivity — wired and wireless.
+        </p>
+        <ul class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+          <li><a href="https://www.freedommobile.ca/en-CA/home-internet" target="_blank" rel="noopener noreferrer" class="product-link"><span>Home Internet</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+          <li><a href="https://www.freedommobile.ca/en-CA/internet/5g-home-internet" target="_blank" rel="noopener noreferrer" class="product-link"><span>5G Fixed Wireless</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TV -->
+    <div class="product-card card rounded-2xl overflow-hidden flex flex-col group">
+      <div class="product-card__media">
+        <img src="Product images/TV.jpg" alt="Freedom TV" loading="lazy" />
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="text-xl font-semibold mb-2">TV</h3>
+        <p class="text-[15px] leading-relaxed text-freedom-ink/60 mb-4">
+          TV service rounding out our home entertainment offering.
+        </p>
+        <ul class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+          <li><a href="https://www.freedommobile.ca/en-CA/tv-plans" target="_blank" rel="noopener noreferrer" class="product-link"><span>Freedom TV</span><i data-lucide="arrow-right" class="product-link__arrow"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELECOM 101 -->
+<section id="telecom-101" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+    <div>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Industry primer</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Telecom 101</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">
+        A quick decoder for the acronyms and jargon you'll hear in your first few weeks —
+        plain English, no homework required. Skim it now, come back when something pops up in a meeting.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+
+    <!-- Card 1: Regulators -->
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-freedom-cyan/15 border border-freedom-cyan/40 flex items-center justify-center">
+          <i data-lucide="gavel" class="w-5 h-5 text-freedom-cyan"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg leading-tight">The regulators</h3>
+          <div class="text-xs text-freedom-ink/45">Who sets the rules of the game</div>
+        </div>
+      </div>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-semibold text-sm">CRTC <span class="text-freedom-ink/45 font-normal">— Canadian Radio-television and Telecommunications Commission</span></dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            The federal regulator. Sets rules around pricing, competition, and customer rights.
+            When people say <em>"the CRTC said…"</em> it usually means a new rule that affects how we sell or support service.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">ISED <span class="text-freedom-ink/45 font-normal">— Innovation, Science and Economic Development Canada</span></dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            Runs the <strong>spectrum auctions</strong> — the airwaves carriers buy to power wireless networks. Big auctions are major industry moments.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">The Wireless Code</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            A set of CRTC consumer-protection rules: max 2-year contracts, unlocked phones, data overage caps, trial periods. It shapes how every plan we sell is structured.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Card 2: Competitive landscape -->
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-freedom-orangeBright/15 border border-freedom-orangeBright/40 flex items-center justify-center">
+          <i data-lucide="swords" class="w-5 h-5 text-freedom-orangeBright"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg leading-tight">The competitive landscape</h3>
+          <div class="text-xs text-freedom-ink/45">Who's who in Canadian wireless</div>
+        </div>
+      </div>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-semibold text-sm">The Big Three</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            <strong>Rogers, Bell, and Telus</strong> — together they hold the majority of Canadian wireless subscribers. Most of our positioning is in contrast to them.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Challenger carriers</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            <strong>Freedom, Vidéotron, Eastlink, SaskTel.</strong> Smaller players competing on price and customer experience. Freedom is the largest national challenger.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Flanker brands</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            The "second" brand each carrier runs to compete on price — Fido (Rogers), Virgin Plus (Bell), Koodo (Telus), Lucky / Public / Chatr / Fizz. Knowing the parent helps you read the market.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">MVNOs <span class="text-freedom-ink/45 font-normal">— Mobile Virtual Network Operators</span></dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            Resellers that lease network access from carriers. The CRTC opened limited MVNO access in 2021, increasing competition.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Card 3: Tech & terms -->
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-freedom-blue/20 border border-freedom-cyan/40 flex items-center justify-center">
+          <i data-lucide="cpu" class="w-5 h-5 text-freedom-cyan"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg leading-tight">Tech &amp; terms you'll hear daily</h3>
+          <div class="text-xs text-freedom-ink/45">Decode the jargon</div>
+        </div>
+      </div>
+      <dl class="grid sm:grid-cols-2 gap-x-5 gap-y-4">
+        <div>
+          <dt class="font-semibold text-sm">Spectrum / bands</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">The radio frequencies we own. Low-band = better coverage, high-band = faster but shorter range.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">5G vs 5G+</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">5G is the standard; 5G+ is mid/high-band 5G — noticeably faster.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Fixed Wireless Internet</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">Home internet delivered over a wireless signal. We sell this as 5G Home Internet.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Postpaid vs Prepaid</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">Monthly bill vs paid up-front. Different customer behaviours, different KPIs.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">ARPU</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">Average Revenue Per User — the metric every carrier obsesses over.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Churn</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">% of customers who leave each month. Retention teams exist to fight this.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Port-in / Port-out</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">Customer brings their number from / to another carrier. Net port-ins = a win.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">BYOD vs Tab</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">Bring Your Own Device vs financing a phone over 24 months (Tab is Freedom's name for it).</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">SIM vs eSIM</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">Physical card vs digital profile. eSIM activations are growing fast.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Card 4: Freedom-specific -->
+    <div class="card rounded-2xl p-6 ring-1 ring-freedom-red/30">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-freedom-red/15 border border-freedom-red/40 flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-freedom-red"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg leading-tight">Freedom-specific context</h3>
+          <div class="text-xs text-freedom-ink/45">The story behind where we sit today</div>
+        </div>
+      </div>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-semibold text-sm">Acquired by Quebecor in 2023</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            Quebecor bought Freedom as a CRTC condition of the Rogers–Shaw merger. That's <em>why</em> Freedom now exists as a national challenger.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Our network footprint</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            Freedom owns and runs its network in <strong>Ontario, BC, Alberta, and Manitoba</strong>. Outside those zones, customers roam on partner networks — that's the "Nationwide" coverage you see in plans.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-sm">Our positioning</dt>
+          <dd class="text-sm text-freedom-ink/60 mt-1 leading-relaxed">
+            The affordable, transparent challenger pushing the Big Three on price and customer experience. Every product decision ladders up to that promise.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-8">
+    <div>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Setup</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Tools &amp; access</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">Each tool below is clickable — click to open the application or browser directly.</p>
+    </div>
+  </div>
+  <div id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+  <div class="card rounded-2xl p-5 mt-6 flex items-center gap-4 max-w-lg">
+    <div class="w-10 h-10 rounded-xl bg-freedom-blue/10 border border-freedom-blue/30 flex items-center justify-center shrink-0">
+      <i data-lucide="mail" class="w-5 h-5 text-freedom-blue"></i>
+    </div>
+    <div>
+      <div class="text-xs text-freedom-ink/45 font-semibold uppercase tracking-wider">Your email address</div>
+      <a href="mailto:syue@freedommobile.ca" class="text-sm font-semibold text-freedom-blue hover:underline">syue@freedommobile.ca</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="relative py-20 overflow-hidden border-y border-gray-200">
+  <!-- Distinct background to break up modules -->
+  <div class="absolute inset-0 pointer-events-none" style="background:
+      radial-gradient(900px 500px at 15% 0%, rgba(237,107,31,0.05), transparent 60%),
+      radial-gradient(900px 500px at 85% 100%, rgba(33,171,217,0.05), transparent 60%),
+      #ffffff;"></div>
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-freedom-orangeBright/30 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-freedom-cyan/30 to-transparent"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-freedom-orangeBright/15 border border-freedom-orangeBright/40">
+        <i data-lucide="users" class="w-4 h-4 text-freedom-orangeBright"></i>
+      </span>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Digital Experience team</div>
+    </div>
+    <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Meet the team</h2>
+    <div class="mt-2 h-1 w-20 rounded-full bg-gradient-to-r from-freedom-orangeBright to-freedom-cyan mb-5"></div>
+    <p class="text-[15px] leading-relaxed text-freedom-ink/60 mb-10">
+      Our team consists of Digital Experience owners and UX designers who build and manage the website experience.
+    </p>
+
+    <div id="team-grid" class="org-scroll"></div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH (merged: org + stakeholders) -->
+<section id="org" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-8">
+    <div>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">The bigger picture</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Who we work with</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">
+        Digital Experience rolls up to
+        <span class="text-freedom-ink font-semibold">Mat Flanagan, VP of Growth &amp; Marketing</span>,
+        alongside our peer teams in G&amp;M — plus a few key cross-functional partners outside the org.
+      </p>
+    </div>
+  </div>
+
+  <!-- Subheading: Inside G&M -->
+  <div class="flex items-center gap-3 mb-4 mt-2">
+    <div class="h-px flex-1 bg-gray-200"></div>
+    <div class="text-[11px] uppercase tracking-widest text-freedom-ink/50 font-semibold">Inside Growth &amp; Marketing</div>
+    <div class="h-px flex-1 bg-gray-200"></div>
+  </div>
+
+  <!-- Mat banner -->
+  <div class="card rounded-2xl p-5 md:p-6 mb-6 border-2 border-freedom-red relative overflow-hidden">
+    <div class="flex items-center gap-5 flex-wrap">
+      <div class="w-14 h-14 rounded-2xl bg-freedom-red flex items-center justify-center text-lg font-extrabold text-white shrink-0">MF</div>
+      <div class="flex-1 min-w-0">
+        <div class="text-[11px] uppercase tracking-wider text-freedom-red font-semibold">At the top</div>
+        <div class="font-bold text-xl md:text-2xl">Mat Flanagan</div>
+        <div class="text-sm text-freedom-ink/55">VP, Growth &amp; Marketing · All teams below roll up to Mat</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teams grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">BM</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Brand &amp; Marketing</div>
+          <div class="text-[11px] text-freedom-ink/50 truncate">Brand, creative, campaigns</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/60 leading-relaxed">Owns the Freedom brand voice and the creative we run across every channel.</p>
+    </div>
+
+    <div class="card rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">CS</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Consumer Base — Strategy</div>
+          <div class="text-[11px] text-freedom-ink/50 truncate">Retention &amp; base planning</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/60 leading-relaxed">Plans the strategy for our existing customer base — retention, upsell, and lifecycle priorities.</p>
+    </div>
+
+    <div class="card rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">CC</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Consumer Base — Comms</div>
+          <div class="text-[11px] text-freedom-ink/50 truncate">Email, SMS, in-product</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/60 leading-relaxed">Executes base comms — the emails, SMS, and messages customers actually receive.</p>
+    </div>
+
+    <div class="card rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">GA</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Growth &amp; Acquisition</div>
+          <div class="text-[11px] text-freedom-ink/50 truncate">Net-new customer strategy</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/60 leading-relaxed">Plans the strategies to acquire net new customers — we build the experiences that bring those plans to life.</p>
+    </div>
+
+    <div class="card rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">PR</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Product Marketing</div>
+          <div class="text-[11px] text-freedom-ink/50 truncate">New products &amp; services</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/60 leading-relaxed">Leads the development and launch of new products and services — roaming, home internet, TV, and what's next.</p>
+    </div>
+
+    <div class="card rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">CX</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Customer Experience</div>
+          <div class="text-[11px] text-freedom-ink/50 truncate">End-to-end journey</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/60 leading-relaxed">Owns the end-to-end customer journey across touchpoints — we partner closely on anything digital-adjacent.</p>
+    </div>
+
+    <div class="card rounded-2xl p-4 border-2 border-freedom-red sm:col-span-2 lg:col-span-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-freedom-blue flex items-center justify-center text-xs font-extrabold text-white shrink-0">DX</div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Digital Experience</div>
+          <div class="text-[11px] text-freedom-red truncate">That's us</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-freedom-ink/70 leading-relaxed">Browse, Shop, and My Account — the digital front door for Freedom customers.</p>
+    </div>
+  </div>
+
+  <!-- Subheading: Beyond G&M -->
+  <div class="flex items-center gap-3 mb-4 mt-14">
+    <div class="h-px flex-1 bg-gray-200"></div>
+    <div class="text-[11px] uppercase tracking-widest text-freedom-ink/50 font-semibold">Beyond Growth &amp; Marketing</div>
+    <div class="h-px flex-1 bg-gray-200"></div>
+  </div>
+  <p class="text-freedom-ink/50 text-sm mb-6">Cross-functional partners you'll work with day-to-day outside our org.</p>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+    <div class="card rounded-2xl p-5">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-lg bg-freedom-cyan/15 border border-freedom-cyan/40 flex items-center justify-center">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-freedom-cyan"></i>
+        </div>
+        <h3 class="font-semibold">Analytics &amp; Insights</h3>
+      </div>
+      <p class="text-sm text-freedom-ink/55">Our measurement partner — instrumentation, dashboards, and the reality check on every launch.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-lg bg-freedom-cyan/15 border border-freedom-cyan/40 flex items-center justify-center">
+          <i data-lucide="code-2" class="w-5 h-5 text-freedom-cyan"></i>
+        </div>
+        <h3 class="font-semibold">IT &amp; Engineering</h3>
+      </div>
+      <p class="text-sm text-freedom-ink/55">Builds and maintains the platforms our experiences run on — from CMS to commerce APIs to My Account.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-lg bg-freedom-cyan/15 border border-freedom-cyan/40 flex items-center justify-center">
+          <i data-lucide="store" class="w-5 h-5 text-freedom-cyan"></i>
+        </div>
+        <h3 class="font-semibold">Retail &amp; Care</h3>
+      </div>
+      <p class="text-sm text-freedom-ink/55">The human side of Freedom — stores and customer care. We keep digital and in-person aligned.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-lg bg-freedom-cyan/15 border border-freedom-cyan/40 flex items-center justify-center">
+          <i data-lucide="scale" class="w-5 h-5 text-freedom-cyan"></i>
+        </div>
+        <h3 class="font-semibold">Legal &amp; Privacy</h3>
+      </div>
+      <p class="text-sm text-freedom-ink/55">Keeps us compliant — CRTC, privacy, accessibility. Loop them in early on anything customer-facing.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-lg bg-freedom-orangeBright/15 border border-freedom-orangeBright/40 flex items-center justify-center">
+          <i data-lucide="handshake" class="w-5 h-5 text-freedom-orangeBright"></i>
+        </div>
+        <h3 class="font-semibold">Elmire <span class="text-[10px] uppercase tracking-wider text-freedom-orangeBright ml-1">Agency</span></h3>
+      </div>
+      <p class="text-sm text-freedom-ink/55">Our agency partners managing paid media and SEO. They fuel the traffic; we make sure the landing experience delivers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KEY CONTACTS -->
+<section id="contacts" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+    <div>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Your go-to people</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Key contacts</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">
+        We work with many stakeholders across the organization, but these are the individuals you'll hear from the most. Each plays a specific role in supporting our digital experience work.
+      </p>
+    </div>
+  </div>
+
+  <!-- Filter buttons -->
+  <div class="flex flex-wrap gap-2 mb-6" id="contact-filters">
+    <button class="contact-filter active" data-filter="brand-marketing">Brand &amp; Marketing</button>
+    <button class="contact-filter" data-filter="growth-acquisition">Growth &amp; Acquisition</button>
+    <button class="contact-filter" data-filter="product-marketing">Product Marketing</button>
+    <button class="contact-filter" data-filter="consumer-comms">Consumer Base — Comms</button>
+    <button class="contact-filter" data-filter="digital-experience">Digital Experience</button>
+    <button class="contact-filter" data-filter="customer-experience">Customer Experience</button>
+    <button class="contact-filter" data-filter="analytics">Analytics &amp; Insights</button>
+    <button class="contact-filter" data-filter="elmire">Elmire</button>
+    <button class="contact-filter" data-filter="it-engineering">IT &amp; Engineering</button>
+  </div>
+
+  <p class="text-sm text-freedom-ink/40 mb-6 italic">Hover over a card to learn more</p>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="contact-cards">
+
+    <div class="flip-card" data-team="brand-marketing">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">MC</div>
+            <div>
+              <div class="font-semibold">Maricel Cabuga</div>
+              <div class="text-xs text-freedom-ink/50">Marketing</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Our marketing prime — supports copywriting and brand governance for all digital touchpoints.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="brand-marketing">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">HT</div>
+            <div>
+              <div class="font-semibold">Hyland Ta</div>
+              <div class="text-xs text-freedom-ink/50">Brand Design</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Brand designer who provides guidance on branding elements, ensuring visual consistency across all channels.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="growth-acquisition">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">AK</div>
+            <div>
+              <div class="font-semibold">Ariana Keith &amp; Chris Gowan</div>
+              <div class="text-xs text-freedom-ink/50">Airtime Pricing</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Create the pricing strategies for airtime offers — the plan pricing and promotions you'll see on-site.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="growth-acquisition">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">TM</div>
+            <div>
+              <div class="font-semibold">Tony Mei</div>
+              <div class="text-xs text-freedom-ink/50">Device Pricing</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Develops the device pricing strategies — everything from flagship phones to accessory bundles.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="product-marketing">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">JW</div>
+            <div>
+              <div class="font-semibold">Joanne Wong</div>
+              <div class="text-xs text-freedom-ink/50">Product Marketing</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Develops the product marketing and offerings for roaming, home internet, TV, and upcoming services.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="consumer-comms">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">JP</div>
+            <div>
+              <div class="font-semibold">Jubeca Pereira &amp; Mirna Botros</div>
+              <div class="text-xs text-freedom-ink/50">Base Communications</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Develop the communication strategies for existing customers — lifecycle, retention, and engagement programs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="digital-experience">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">AH</div>
+            <div>
+              <div class="font-semibold">Alison Howes</div>
+              <div class="text-xs text-freedom-ink/50">Content &amp; Design</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Partners with us to support content and design requests for the digital experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="digital-experience">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">KP</div>
+            <div>
+              <div class="font-semibold">Katrina Piccolo</div>
+              <div class="text-xs text-freedom-ink/50">Design</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Supports complex design requests — from high-fidelity mockups to visual solutions for digital initiatives.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="customer-experience">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">SC</div>
+            <div>
+              <div class="font-semibold">Solomon Chung</div>
+              <div class="text-xs text-freedom-ink/50">Customer Experience</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Identifies customer experience opportunities across all channels — our partner in making journeys seamless.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="analytics">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">WM</div>
+            <div>
+              <div class="font-semibold">William Nigel Moss</div>
+              <div class="text-xs text-freedom-ink/50">Analytics</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Our analytics prime — supports complex data requests, reporting, and measurement to inform digital decisions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="elmire">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">JB</div>
+            <div>
+              <div class="font-semibold">Jon Blanco</div>
+              <div class="text-xs text-freedom-ink/50">SEO</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Our SEO prime — delivers key insights and recommendations to improve organic traffic and search presence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="it-engineering">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">SK</div>
+            <div>
+              <div class="font-semibold">Saad Khan</div>
+              <div class="text-xs text-freedom-ink/50">Business Analysis</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Our business analyst who intakes development requests and bug reports — the bridge between our team and engineering.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" data-team="it-engineering">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-freedom-blue flex items-center justify-center text-sm font-extrabold text-white shrink-0">MD</div>
+            <div>
+              <div class="font-semibold">Mauricio De Oliveira Mesquita &amp; Dattu Patel</div>
+              <div class="text-xs text-freedom-ink/50">Front-End Development</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card__back">
+          <p class="text-sm leading-relaxed">Key front-end developers who build and ship the digital experiences we design — our closest engineering partners.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT'S AHEAD (Sunny's role) -->
+<section id="role" class="relative py-20 overflow-hidden border-y border-gray-200">
+  <div class="absolute inset-0 pointer-events-none" style="background:
+      radial-gradient(900px 500px at 85% 0%, rgba(33,171,217,0.05), transparent 60%),
+      radial-gradient(900px 500px at 15% 100%, rgba(237,107,31,0.04), transparent 60%),
+      #ffffff;"></div>
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-freedom-cyan/30 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-freedom-orangeBright/30 to-transparent"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-freedom-cyan/15 border border-freedom-cyan/40">
+        <i data-lucide="compass" class="w-4 h-4 text-freedom-cyan"></i>
+      </span>
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Your role</div>
+    </div>
+    <h2 class="text-4xl md:text-5xl font-bold tracking-tight">What's ahead for you</h2>
+    <div class="mt-2 h-1 w-20 rounded-full bg-gradient-to-r from-freedom-cyan to-freedom-orangeBright mb-8"></div>
+
+    <p class="text-[15px] leading-relaxed text-freedom-ink/60 mb-12">
+      You'll work alongside the Digital Experience owners and designers across Browse, Shop, and My Account to improve the overall digital experience in support of business objectives and deliver a more seamless experience for our customers.
+    </p>
+
+    <!-- Track 1: Foundations -->
+    <div class="flex items-center gap-3 mb-5 text-freedom-cyan">
+      <span class="role-track-label role-track-label--cyan">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Foundations · the everyday craft
+      </span>
+      <span class="role-track-rule"></span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+      <div class="role-card">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="database"></i></span>
+          <div>
+            <div class="role-card__title">Data requests &amp; monthly performance</div>
+            <span class="role-card__chip">Insights</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Pull data, build the monthly performance review, and turn numbers into stories the team can act on.
+        </p>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="file-edit"></i></span>
+          <div>
+            <div class="role-card__title">Content updates &amp; management</div>
+            <span class="role-card__chip">Browse · Shop · My Account</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Keep our pages fresh and accurate — copy, banners, and the ongoing care that keeps every customer journey sharp.
+        </p>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="search"></i></span>
+          <div>
+            <div class="role-card__title">Execute SEO implementations</div>
+            <span class="role-card__chip">Discoverability</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Translate SEO recommendations into shipped changes — metadata, structured data, internal linking, technical fixes.
+        </p>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="clipboard-check"></i></span>
+          <div>
+            <div class="role-card__title">Support site audits</div>
+            <span class="role-card__chip">Quality</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Hunt for inconsistencies, broken paths, and stale content — catching issues before our customers do.
+        </p>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="calendar-days"></i></span>
+          <div>
+            <div class="role-card__title">Offers &amp; dates tracker</div>
+            <span class="role-card__chip">Operating rhythm</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Build and own a living calendar of offers, promos, and key dates across the digital portfolio.
+        </p>
+      </div>
+    </div>
+
+    <!-- Track 2: Spotlight Moments -->
+    <div class="flex items-center gap-3 mb-5 text-freedom-orangeBright">
+      <span class="role-track-label role-track-label--orange">
+        <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Spotlight moments · big launches
+      </span>
+      <span class="role-track-rule"></span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <div class="role-card role-card--accent">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="rocket"></i></span>
+          <div>
+            <div class="role-card__title">Support campaign launches</div>
+            <span class="role-card__chip">Plan → Build → Go-live</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Be in the room for our biggest moments — partner with the DE manager from kickoff through launch day.
+        </p>
+      </div>
+
+      <div class="role-card role-card--accent">
+        <div class="role-card__head">
+          <span class="role-card__icon"><i data-lucide="smartphone"></i></span>
+          <div>
+            <div class="role-card__title">Support device launches</div>
+            <span class="role-card__chip">Cross-functional</span>
+          </div>
+        </div>
+        <p class="role-card__body">
+          Help bring new devices to life — coordinate content, pages, and merchandising with the broader team.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FIRST WEEK -->
+<section id="roadmap" class="bg-gray-50 border-y border-gray-200 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="mb-10">
+      <div class="text-freedom-orangeBright font-semibold text-sm tracking-wider uppercase">Getting started</div>
+      <h2 class="text-4xl md:text-5xl font-bold mt-1">Your first week</h2>
+      <p class="text-[15px] leading-relaxed text-freedom-ink/60 mt-3">Here's an overview of what to expect during your first week. Your manager may adjust the order and timing — that's expected and good. Additional items may be added to this checklist as your onboarding progresses.</p>
+    </div>
+    <div class="card rounded-2xl p-6 max-w-2xl" id="first-week-checklist">
+      <ul class="space-y-4">
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-1">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Laptop setup</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Get your machine configured — SSO login, security tools, VPN, and development environment ready to go.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-2">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Access to tools</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Request and confirm access to the specific tools and platforms you'll use day-to-day — Jira, Figma, Contentful, and more.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-3">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Meet the team</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Get introduced to the Digital Experience team and the broader Growth &amp; Marketing group you'll be working with.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-4">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Shadow meetings</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Sit in on stand-ups, design crits, and planning sessions to understand how the team operates and makes decisions.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-5">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Coffee chats with stakeholders</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Schedule informal 1:1s with key stakeholders to build relationships and learn how their work connects to ours.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-6">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Explore Contentful</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Get hands-on with Contentful — our CMS that powers the digital storefront. Browse the content model, entries, and how pages are built.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 cursor-pointer group" data-check="fw-7">
+          <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-gray-300 group-[.checked]:border-freedom-red group-[.checked]:bg-freedom-red flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-3 h-3 text-white opacity-0 group-[.checked]:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm group-[.checked]:line-through group-[.checked]:text-freedom-ink/40 transition-colors">Support SEO updates</div>
+            <p class="text-sm text-freedom-ink/55 mt-0.5 leading-relaxed">Assist with SEO-related content and metadata updates to help improve organic search performance across our digital properties.</p>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<footer class="border-t border-gray-200 py-8 text-center text-xs text-freedom-ink/35">
+  Made with care for new Freedom Mobile interns. · Internal demo — not an official company page.
+</footer>
+
+<div id="confetti" class="confetti hidden"></div>
+
+<script>
+/* -------------------- DATA -------------------- */
+const MODULES = [
+  {
+    id: 'm1', icon: 'rocket', title: 'Welcome to Freedom',
+    blurb: 'Who we are, what we do, and why it matters.',
+    tasks: [
+      'Read the "About Freedom Mobile" one-pager',
+      'Watch the 3-min welcome video from the CEO',
+      'Skim the latest company all-hands recap'
+    ]
+  },
+  {
+    id: 'm2', icon: 'laptop', title: 'Set up your laptop',
+    blurb: 'Get your machine secure, comfy, and ready.',
+    tasks: [
+      'Log into SSO with your @freedommobile.ca account',
+      'Install 1Password and enroll in MFA',
+      'Set up VPN and test the intranet'
+    ]
+  },
+  {
+    id: 'm3', icon: 'users', title: 'Meet your squad',
+    blurb: 'Names, faces, and who to ping for what.',
+    tasks: [
+      'Intro yourself in #new-joiners Slack channel',
+      'Book 1:1 with your manager',
+      'Book coffee chats with 3 teammates'
+    ]
+  },
+  {
+    id: 'm4', icon: 'compass', title: 'How we work',
+    blurb: 'Rituals, tools, and ways of working.',
+    tasks: [
+      'Read the team working agreement',
+      'Join stand-up and retro calendars',
+      'Review the digital roadmap in Jira'
+    ]
+  },
+  {
+    id: 'm5', icon: 'shield-check', title: 'Security & compliance',
+    blurb: 'Protect customers, the brand, and yourself.',
+    tasks: [
+      'Complete InfoSec 101 training',
+      'Complete CRTC &amp; privacy awareness',
+      'Acknowledge the Code of Conduct'
+    ]
+  },
+  {
+    id: 'm6', icon: 'target', title: 'Your first project',
+    blurb: 'Ship something small and real in week 2.',
+    tasks: [
+      'Pair with mentor on a starter ticket',
+      'Open your first pull request',
+      'Demo it at Friday show-and-tell'
+    ]
+  }
+];
+
+const TEAM = [
+  { name: 'Oualid Chebab',   role: 'Director, Digital Experience',       tip: 'Leads the Digital Experience team.',                                             photo: 'Team photos/oualid.jpg' },
+  { name: 'Diana Tran',      role: 'Digital Experience Manager',         tip: 'Your manager — day-to-day guidance and 1:1s. Portfolio: Browse (freedommobile.ca).', photo: 'Team photos/Diana.jpg' },
+  { name: 'Alison Albanese',   role: 'Digital Experience Owner',           tip: 'Portfolio: Shop (shop.freedommobile.ca).',                                        photo: 'Team photos/AlisonAlbanese.png' },
+  { name: 'Cicek Yuce Zeytinc', role: 'Digital Experience Owner',        tip: 'Portfolio: My Account (myaccount.freedommobile.ca).',                            photo: 'Team photos/Cicek.jpg' },
+  { name: 'Katrina Piccolo', role: 'Senior UX Designer',                 tip: 'Project-based focus — leads UX on larger initiatives end-to-end.',                photo: 'Team photos/Katrina.jpg' },
+  { name: 'Alison Howes',    role: 'UX Designer',                        tip: 'Supports content updates and day-to-day UI enhancements.',                        photo: 'Team photos/AlisonHowes.jpg' },
+  { name: 'Sunny Yue',       role: 'Digital Experience Intern',          tip: "That's you! \u{1F44B}",                                                          photo: 'Team photos/Sunny.jpg' }
+];
+
+const TOOLS = [
+  { name: 'Microsoft Teams',  desc: 'Day-to-day chat & meetings',   icon: 'message-square', url: 'https://teams.microsoft.com' },
+  { name: 'Outlook',          desc: 'Email & calendar',             icon: 'mail',           url: 'https://outlook.office.com' },
+  { name: 'Contentful',       desc: 'CMS — where site content lives', icon: 'layout',       url: 'https://app.contentful.com' },
+  { name: 'Google Analytics', desc: 'Site performance & insights',  icon: 'bar-chart-3',    url: 'https://analytics.google.com' },
+  { name: 'Windsurf',         desc: 'AI-powered coding & edits',    icon: 'wind',           url: 'https://windsurf.com' },
+  { name: 'Figma',            desc: 'Design files & specs',         icon: 'figma',         url: 'https://www.figma.com' },
+  { name: 'Jira',             desc: 'Tickets & sprints',            icon: 'kanban-square',  url: 'https://www.atlassian.com/software/jira' },
+  { name: 'Success Factors',  desc: 'HR, time-off, reviews',        icon: 'briefcase',      url: 'https://hcm-ca10.hr.cloud.sap/sf/home?bplte_company=videotronl&_s.crb=e4LEpOtrBVbKivqJpvL6sWHFuoAkA7ydIxiLpHELNTA%253d' }
+];
+
+const ROADMAP = [];
+
+/* -------------------- STATE -------------------- */
+const STORAGE_KEY = 'fm_onboarding_v1';
+const state = loadState();
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    return {
+      name: s.name || '',
+      tasks: s.tasks || {}, // { "m1:0": true, ... }
+      firstVisit: s.firstVisit || Date.now()
+    };
+  } catch { return { name: '', tasks: {}, firstVisit: Date.now() }; }
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+/* -------------------- RENDER -------------------- */
+function renderName() {
+  const n = state.name?.trim();
+  const display = (n ? n.replace(/\b\w/g, (c) => c.toUpperCase()) : 'Sunny');
+  document.getElementById('hero-name').textContent = display;
+  const certName = document.getElementById('cert-name');
+  if (certName) certName.textContent = display;
+  const input = document.getElementById('name-input');
+  if (n && input) input.value = n;
+  // Phone mirror also reflects the name + initials
+  const mirrorName = document.getElementById('phone-mirror-name');
+  const mirrorAvatar = document.getElementById('phone-mirror-avatar');
+  if (mirrorName) mirrorName.textContent = display;
+  if (mirrorAvatar) {
+    const initials = display.split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
+    mirrorAvatar.textContent = initials || 'SY';
+  }
+}
+
+/* Time-aware greeting — powers hero eyebrow + phone mirror */
+function getTimeGreeting() {
+  const h = new Date().getHours();
+  if (h >= 5  && h < 12) return { text: 'Good morning',    emoji: '☀️' };
+  if (h >= 12 && h < 17) return { text: 'Good afternoon',  emoji: '🌤️' };
+  if (h >= 17 && h < 21) return { text: 'Good evening',    emoji: '🌅' };
+  return                        { text: 'Working late?',   emoji: '🌙' };
+}
+
+function formatPhoneTime(d = new Date()) {
+  let h = d.getHours();
+  const m = d.getMinutes().toString().padStart(2, '0');
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${h}:${m} ${ampm}`;
+}
+
+function daysSinceFirstVisit() {
+  const ms = Date.now() - state.firstVisit;
+  return Math.max(1, Math.floor(ms / (1000 * 60 * 60 * 24)) + 1);
+}
+
+function renderTimeAware() {
+  const g = getTimeGreeting();
+  const eyebrowText = document.getElementById('hero-eyebrow-text');
+  const eyebrowEmoji = document.querySelector('#hero-eyebrow .hero-eyebrow__emoji');
+  const mirrorGreeting = document.getElementById('phone-mirror-greeting');
+  const mirrorTime = document.getElementById('phone-mirror-time');
+  if (eyebrowText) eyebrowText.textContent = g.text;
+  if (eyebrowEmoji) eyebrowEmoji.textContent = g.emoji;
+  if (mirrorGreeting) mirrorGreeting.textContent = g.text;
+  if (mirrorTime) mirrorTime.textContent = formatPhoneTime();
+}
+
+function renderModules() {
+  const grid = document.getElementById('modules-grid');
+  grid.innerHTML = MODULES.map((m, mi) => `
+    <div class="card rounded-2xl p-5 fade-in" style="animation-delay:${mi*60}ms">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-freedom-red/15 border border-freedom-red/30 flex items-center justify-center">
+            <i data-lucide="${m.icon}" class="w-5 h-5 text-freedom-red"></i>
+          </div>
+          <div>
+            <div class="text-xs text-freedom-ink/40">Module ${mi+1}</div>
+            <h3 class="font-semibold">${m.title}</h3>
+          </div>
+        </div>
+        <div class="text-xs text-freedom-ink/40" data-module-pct="${m.id}">0%</div>
+      </div>
+      <p class="text-freedom-ink/50 text-sm mt-3">${m.blurb}</p>
+      <ul class="mt-4 space-y-2">
+        ${m.tasks.map((t, ti) => {
+          const key = `${m.id}:${ti}`;
+          const checked = state.tasks[key] ? 'checked' : '';
+          return `
+          <li class="flex items-start gap-3">
+            <label class="relative inline-flex items-center cursor-pointer mt-0.5">
+              <input type="checkbox" class="tick sr-only" data-task="${key}" ${checked}>
+              <span class="box w-5 h-5 rounded-md border border-gray-300 bg-gray-50 flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5 text-white opacity-0 transition" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </label>
+            <span class="label text-sm text-freedom-ink/80">${t}</span>
+          </li>`;
+        }).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+
+function renderTeam() {
+  const initials = (name) => name.split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
+  const byName = Object.fromEntries(TEAM.map(p => [p.name, p]));
+  const card = (p, opts = {}) => {
+    if (!p) return '';
+    const isLead = opts.lead;
+    const ring = isLead ? 'ring-2 ring-freedom-red/50 shadow-glow' : '';
+    const avatarBg = isLead
+      ? 'bg-freedom-red text-white'
+      : 'bg-freedom-blue text-white';
+    const ringColor = isLead ? 'ring-freedom-red/60' : 'ring-white/15';
+    const avatar = p.photo
+      ? `<div class="w-11 h-11 rounded-xl overflow-hidden ring-1 ${ringColor} shrink-0 relative ${avatarBg}">
+           <img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.remove();this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-sm font-extrabold\\'>${initials(p.name)}</div>';" />
+         </div>`
+      : `<div class="w-11 h-11 rounded-xl ${avatarBg} flex items-center justify-center text-sm font-extrabold shrink-0">${initials(p.name)}</div>`;
+    return `
+      <div class="card org-card rounded-2xl p-4 ${ring}">
+        <div class="flex items-center gap-3">
+          ${avatar}
+          <div class="min-w-0">
+            <div class="font-semibold text-sm truncate">${p.name}</div>
+            <div class="text-[11px] text-freedom-ink/50 truncate">${p.role}</div>
+          </div>
+        </div>
+        <div class="mt-3 text-[11px] text-freedom-ink/60 bg-gray-50 rounded-lg p-2.5 border border-gray-100 leading-relaxed">
+          ${p.tip}
+        </div>
+      </div>`;
+  };
+
+  const directReports = ['Diana Tran','Alison Albanese','Cicek Yuce Zeytinc','Katrina Piccolo','Alison Howes'];
+
+  const html = `
+    <div class="org-chart">
+      <div class="org-root">${card(byName['Oualid Chebab'], { lead: true })}</div>
+      <div class="org-trunk"></div>
+      <div class="org-branches" style="--cols:${directReports.length}">
+        ${directReports.map(name => {
+          const inner = card(byName[name]);
+          if (name === 'Diana Tran') {
+            return `<div class="org-branch">
+              ${inner}
+              <div class="org-substem"></div>
+              ${card(byName['Sunny Yue'])}
+            </div>`;
+          }
+          return `<div class="org-branch">${inner}</div>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  document.getElementById('team-grid').innerHTML = html;
+}
+
+function renderTools() {
+  document.getElementById('tools-grid').innerHTML = TOOLS.map(t => `
+    <a href="${t.url}" target="_blank" rel="noopener noreferrer"
+       class="card rounded-xl p-4 flex items-center gap-4 hover:border-freedom-red/40 hover:-translate-y-0.5 transition group">
+      <div class="w-10 h-10 rounded-lg bg-freedom-red/8 border border-freedom-red/15 flex items-center justify-center">
+        <i data-lucide="${t.icon}" class="w-5 h-5 text-freedom-red"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="font-semibold text-sm flex items-center gap-1.5">
+          ${t.name}
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-freedom-ink/35 group-hover:text-freedom-red transition"></i>
+        </div>
+        <div class="text-xs text-freedom-ink/50">${t.desc}</div>
+      </div>
+      <span class="text-[10px] uppercase tracking-wider text-freedom-ink/35">SSO</span>
+    </a>
+  `).join('');
+}
+
+function renderRoadmap() {
+  const el = document.getElementById('roadmap-list');
+  if (!el) return;
+  el.innerHTML = ROADMAP.map((r, i) => `
+    <li class="pl-6 relative">
+      <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-freedom-red ring-glow flex items-center justify-center text-[10px] font-bold text-white">${i+1}</span>
+      <div class="text-xs uppercase tracking-wider text-freedom-ink/45">${r.day}</div>
+      <div class="font-semibold mt-0.5">${r.title}</div>
+      <ul class="mt-2 text-sm text-freedom-ink/60 list-disc list-inside space-y-1">
+        ${r.items.map(x => `<li>${x}</li>`).join('')}
+      </ul>
+    </li>
+  `).join('');
+}
+
+/* -------------------- PROGRESS -------------------- */
+function totalTasks() { return MODULES.reduce((n, m) => n + m.tasks.length, 0); }
+function completedTasks() { return Object.values(state.tasks).filter(Boolean).length; }
+
+function updateProgress() {
+  updateCertificate();
+}
+
+function updateCertificate() {
+  const unlocked = !!state.name?.trim();
+  const btn = document.getElementById('download-cert');
+  if (btn) btn.disabled = !unlocked;
+  const certDate = document.getElementById('cert-date');
+  if (certDate) certDate.textContent = unlocked
+    ? `Completed ${new Date().toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })}`
+    : 'Enter your name to unlock.';
+  if (unlocked && !window._confettiFired) {
+    window._confettiFired = true;
+    fireConfetti();
+  }
+}
+
+function fireConfetti() {
+  const wrap = document.getElementById('confetti');
+  wrap.classList.remove('hidden');
+  wrap.innerHTML = '';
+  const colors = ['#EF3B24', '#FFC845', '#ffffff', '#B3281A'];
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (2 + Math.random()*2) + 's';
+    s.style.animationDelay = (Math.random()*0.5) + 's';
+    s.style.transform = `rotate(${Math.random()*360}deg)`;
+    wrap.appendChild(s);
+  }
+  setTimeout(() => wrap.classList.add('hidden'), 5000);
+}
+
+/* -------------------- EVENTS -------------------- */
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-task]');
+  if (t) {
+    state.tasks[t.dataset.task] = t.checked;
+    saveState();
+    updateProgress();
+  }
+});
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'name-save') {
+    const v = document.getElementById('name-input').value.trim();
+    state.name = v;
+    saveState();
+    renderName();
+    updateCertificate();
+    return;
+  }
+  if (e.target.id === 'reset-btn') {
+    if (confirm('Reset all onboarding progress on this device?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+    return;
+  }
+  if (e.target.closest('#download-cert') && !document.getElementById('download-cert').disabled) {
+    downloadCertificate();
+  }
+});
+
+document.getElementById('name-input')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('name-save').click();
+});
+
+/* -------------------- CERT DOWNLOAD (SVG) -------------------- */
+function downloadCertificate() {
+  const name = state.name || 'Freedom Intern';
+  const date = new Date().toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#021528"/>
+      <stop offset="0.55" stop-color="#063655"/>
+      <stop offset="1" stop-color="#00558C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="720" fill="none" stroke="#DB5C05" stroke-width="4" stroke-dasharray="10 8" rx="20"/>
+  <text x="600" y="170" text-anchor="middle" fill="#ED6B1F" font-family="Ambra Sans, Inter, Arial" font-weight="800" font-size="28" letter-spacing="6">FREEDOM MOBILE</text>
+  <text x="600" y="260" text-anchor="middle" fill="#ffffff" font-family="Ambra Sans, Inter, Arial" font-weight="800" font-size="60">Certificate of Onboarding</text>
+  <text x="600" y="340" text-anchor="middle" fill="#9CC6DE" font-family="Ambra Sans, Inter, Arial" font-size="22">Awarded to</text>
+  <text x="600" y="430" text-anchor="middle" fill="#21ABD9" font-family="Ambra Sans, Inter, Arial" font-weight="800" font-size="72">${escapeXml(name)}</text>
+  <text x="600" y="510" text-anchor="middle" fill="#D1E5F1" font-family="Ambra Sans, Inter, Arial" font-size="22">for completing the Digital Intern onboarding program</text>
+  <text x="600" y="560" text-anchor="middle" fill="#D1E5F1" font-family="Ambra Sans, Inter, Arial" font-size="22">with all modules and the knowledge check passed.</text>
+  <text x="600" y="700" text-anchor="middle" fill="#8AA9BE" font-family="Ambra Sans, Inter, Arial" font-size="18">${date}</text>
+</svg>`;
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `Freedom-Mobile-Onboarding-${name.replace(/\s+/g,'_')}.svg`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+function escapeXml(s) { return s.replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c])); }
+
+/* -------------------- FIRST WEEK CHECKLIST -------------------- */
+function initFirstWeekChecklist() {
+  const items = document.querySelectorAll('#first-week-checklist li[data-check]');
+  if (!items.length) return;
+  const KEY = 'fm_firstweek_checks';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+  items.forEach(li => {
+    const id = li.dataset.check;
+    if (saved[id]) li.classList.add('checked');
+    li.addEventListener('click', () => {
+      li.classList.toggle('checked');
+      saved[id] = li.classList.contains('checked');
+      localStorage.setItem(KEY, JSON.stringify(saved));
+    });
+  });
+}
+
+/* -------------------- CONTACT FILTERS -------------------- */
+function initContactFilters() {
+  const btns = document.querySelectorAll('#contact-filters .contact-filter');
+  const cards = document.querySelectorAll('#contact-cards .flip-card');
+  if (!btns.length || !cards.length) return;
+
+  function applyFilter(filter) {
+    cards.forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.team === filter) ? '' : 'none';
+    });
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  const activeBtn = document.querySelector('#contact-filters .contact-filter.active');
+  if (activeBtn) applyFilter(activeBtn.dataset.filter);
+}
+
+/* -------------------- SUBNAV STICKY STATE -------------------- */
+function initSubnavSticky() {
+  const nav = document.getElementById('subnav');
+  if (!nav) return;
+  const threshold = nav.offsetTop;
+  const check = () => {
+    if (window.scrollY > threshold + 10) {
+      nav.classList.add('is-stuck');
+    } else {
+      nav.classList.remove('is-stuck');
+    }
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  check();
+}
+
+/* -------------------- SUBNAV SCROLLSPY -------------------- */
+function initSubnavSpy() {
+  const pills = Array.from(document.querySelectorAll('#subnav .subnav-pill'));
+  if (!pills.length) return;
+  const map = new Map();
+  pills.forEach(p => {
+    const id = p.getAttribute('href')?.slice(1);
+    const sec = id && document.getElementById(id);
+    if (sec) map.set(sec, p);
+  });
+  const setActive = (pill) => {
+    pills.forEach(p => p.classList.toggle('is-active', p === pill));
+  };
+  const io = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter(e => e.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActive(map.get(visible.target));
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] });
+  map.forEach((_, sec) => io.observe(sec));
+}
+
+/* -------------------- INIT -------------------- */
+/* -------------------- CINEMATIC LAYER -------------------- */
+function initRevealOnScroll() {
+  const targets = document.querySelectorAll(
+    'section h2, section .card, .product-card, .role-card, .role-northstar, #tools-grid > a, #roadmap-list > li, #values-grid > div'
+  );
+  targets.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  targets.forEach(el => io.observe(el));
+}
+
+function initCountUp() {
+  const els = document.querySelectorAll('[data-countup]');
+  // Reset visible value to a zeroed equivalent so the animation is visible on entry
+  els.forEach(el => {
+    const m = el.getAttribute('data-countup').match(/^([^\d]*)(\d[\d,]*)([^\d]*)$/);
+    if (!m) return;
+    el.textContent = (m[1] || '') + '0' + (m[3] || '');
+  });
+  const animate = (el) => {
+    const m = el.getAttribute('data-countup').match(/^([^\d]*)(\d[\d,]*)([^\d]*)$/);
+    if (!m) return;
+    const prefix = m[1] || '';
+    const suffix = m[3] || '';
+    const hasComma = m[2].includes(',');
+    const target = parseInt(m[2].replace(/,/g, ''), 10);
+    const dur = 1400;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * target);
+      el.textContent = prefix + (hasComma ? val.toLocaleString() : val) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { animate(e.target); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  els.forEach(el => io.observe(el));
+}
+
+/* -------------------- HERO PARALLAX + MOUSE TILT -------------------- */
+function initHeroParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const phoneWrap = document.querySelector('.hero-parallax-phone');
+  const signalField = document.querySelector('.signal-field');
+  const hero = document.getElementById('top');
+  if (!phoneWrap || !hero) return;
+  let ticking = false;
+  const update = () => {
+    const heroEnd = hero.offsetTop + hero.offsetHeight;
+    const y = window.scrollY;
+    if (y < heroEnd + 200) {
+      phoneWrap.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+      if (signalField) signalField.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
+    }
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+  update();
+}
+
+function initHeroMouseTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+  const hero = document.getElementById('top');
+  const frame = document.querySelector('.phone-frame');
+  if (!hero || !frame) return;
+  hero.addEventListener('mousemove', (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width  / 2)) / (r.width  / 2);
+    const y = (e.clientY - (r.top  + r.height / 2)) / (r.height / 2);
+    const rotY = x * 9;
+    const rotX = -y * 6;
+    frame.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+  });
+  hero.addEventListener('mouseleave', () => {
+    frame.style.transform = '';
+  });
+}
+
+// Persist firstVisit on first load
+saveState();
+
+renderName();
+renderTeam();
+renderTools();
+renderRoadmap();
+renderTimeAware();
+updateProgress();
+initSubnavSpy();
+initSubnavSticky();
+initContactFilters();
+initFirstWeekChecklist();
+initRevealOnScroll();
+initCountUp();
+initHeroParallax();
+initHeroMouseTilt();
+lucide.createIcons();
+
+// Refresh time-aware values once a minute so the phone clock + greeting stay live
+setInterval(renderTimeAware, 60_000);
+</script>
+</body>
+</html>
